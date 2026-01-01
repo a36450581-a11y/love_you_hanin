@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لـ حنين يا قلبي ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #ff9a9e, #fad0c4, #a18cd1);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #startButton {
+            font-size: 50px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            text-shadow: 0 0 10px #ff00ff;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        #content {
+            display: none;
+        }
+        h1 {
+            font-size: 60px;
+            margin-top: 50px;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff00ff, 0 0 40px #ff00ff; }
+        }
+        .heart {
+            font-size: 200px;
+            animation: beat 1.5s infinite;
+            position: relative;
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .name {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 50px;
+            font-weight: bold;
+            animation: glow 2s infinite alternate;
+        }
+        .message {
+            font-size: 30px;
+            margin: 50px;
+            line-height: 1.8;
+        }
+        .signature {
+            font-size: 35px;
+            margin-top: 100px;
+            animation: glow 2s infinite alternate;
+        }
+        /* تساقط الورد */
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(#ff0000, #ff69b4);
+            clip-path: ellipse(50% 50% at 50% 50%);
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <button id="startButton">اضغطي يا حنين ❤️</button>
+
+    <div id="content">
+        <audio id="music" loop volume="0.3">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+            <!-- لو عايز تغير الأغنية، حط لينك أغنية رومانسية تانية هنا -->
+        </audio>
+
+        <div class="heart">❤️
+            <div class="name">حنين</div>
+        </div>
+
+        <h1>بحبك يا حنين يا أجمل حاجة في 2026 ❤️</h1>
+
+        <div class="message">
+            يا قلبي يا حنين..<br>
+            في رأس السنة الجديدة دي، عايز أقولك إنك نور حياتي كلها..<br>
+            كل يوم معاكي زي حلم حلو مش عايز أصحى منه..<br>
+            بحب ضحكتك، بحب عيونك، بحب كل حاجة فيكي..<br>
+            يارب 2026 تكون أحلى سنة علينا مع بعض، مليانة حب وسعادة ورومانسية..<br>
+            أنتي اللي بتروق الدنيا في عيوني 🥰🌹
+        </div>
+
+        <div class="signature">تحياتي..<br>بوده 💕</div>
+    </div>
+
+    <script>
+        const startButton = document.getElementById('startButton');
+        const content = document.getElementById('content');
+        const music = document.getElementById('music');
+
+        startButton.addEventListener('click', () => {
+            startButton.style.display = 'none';
+            content.style.display = 'block';
+            music.play();
+
+            // ابدأ تساقط الورد
+            setInterval(createPetal, 300);
+        });
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.5;
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 10000);
+        }
+    </script>
+</body>
+</html>
